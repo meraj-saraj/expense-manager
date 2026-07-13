@@ -54,7 +54,7 @@ class ExpenseApp:
 
 #تابع نمایش اطلاعات شی
     def show_expense_info(self,expenses):
-        if expenses is not None:
+        if not expenses :
             print("No expenses found.")
         for expense in expenses:
             print(expense)
@@ -67,11 +67,8 @@ class ExpenseApp:
 
 #تابع هندل نمایش هزینه ها
     def handle_show_expenses(self):
-        expenses=self.manager.show_all_expenses()
-        if len(expenses) == 0:
-            print("No expense found.")
-        else:
-            self.show_expense_info(expenses)
+        expenses=self.manager.show_all_expenses())
+        self.show_expense_info(expenses)
 
 #هندل پاک کردن هزینه
     def handle_delete_expense(self):
@@ -104,10 +101,10 @@ class ExpenseApp:
             same_category = self.manager.search_by_category(category)
             self.show_expense_info(same_category)
         else:
-            print("Unforceable request.")
+            print("Invalid request.")
 
 #هندل گزارش هزینه ها
-    def target_expenses(self,target_expenses):
+    def disply_expenses(self,target_expenses):
         if target_expenses is not None:
             for expense in target_expenses:
                 print(expense)
@@ -123,13 +120,13 @@ class ExpenseApp:
         report_item = report_menu()
         if report_item == "1":
             min_expenses = self.manager.find_min_expense()
-            self.target_expenses(min_expenses)
+            self.disply_expenses(min_expenses)
 
         elif report_item == "2":
             max_expenses = self.manager.find_max_expense()
-            self.target_expenses(max_expenses)
+            self.disply_expenses(max_expenses)
         else:
-            print("Unforceable request.")
+            print("Invalid request.")
 
 #تابع اجرای برنامه
     def run(self):

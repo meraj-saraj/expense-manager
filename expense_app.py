@@ -56,6 +56,7 @@ class ExpenseApp:
     def show_expense_info(self,expenses):
         if not expenses :
             print("No expenses found.")
+            return
         for expense in expenses:
             print(expense)
 
@@ -104,7 +105,7 @@ class ExpenseApp:
             print("Invalid request.")
 
 #هندل گزارش هزینه ها
-    def disply_expenses(self,target_expenses):
+    def display_expenses(self,target_expenses):
         if target_expenses is not None:
             for expense in target_expenses:
                 print(expense)

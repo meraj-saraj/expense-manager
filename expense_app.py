@@ -103,6 +103,8 @@ class ExpenseApp:
             category = get_none_empty_text("category")
             same_category = self.manager.search_by_category(category)
             self.show_expense_info(same_category)
+        else:
+            print("Unforceable request.")
 
 #هندل گزارش هزینه ها
     def target_expenses(self,target_expenses):
@@ -123,9 +125,11 @@ class ExpenseApp:
             min_expenses = self.manager.find_min_expense()
             self.target_expenses(min_expenses)
 
-        if report_item == "2":
+        elif report_item == "2":
             max_expenses = self.manager.find_max_expense()
             self.target_expenses(max_expenses)
+        else:
+            print("Unforceable request.")
 
 #تابع اجرای برنامه
     def run(self):

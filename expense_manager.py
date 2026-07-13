@@ -71,8 +71,7 @@ class ExpenseManager:
 #تابع جستجو بر اساس دسته بندی
     def search_by_category(self,category):
         expenses_same_category = [expense for expense in self.expenses if expense.category == category]
-        return expenses_same_category
-            
+        return expenses_same_category 
 
 #تابع جستجو بر اساس عنوان
     def search_by_title(self,title):

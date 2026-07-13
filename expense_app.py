@@ -8,6 +8,7 @@ from menu import search_menu
 from menu import report_menu
 
 
+
 #کلاس مدیریت برنامه
 class ExpenseApp:
     def __init__(self):
@@ -53,70 +54,106 @@ class ExpenseApp:
 
 #تابع نمایش اطلاعات شی
     def show_expense_info(self,expenses):
-        if expenses == []:
+        if expenses is not None:
             print("No expenses found.")
         for expense in expenses:
             print(expense)
+
+#تابع هندل اضافه کردن هزینه
+    def handle_add_expense(self):
+        expense_info = get_user_input()
+        is_added=self.add_expense(expense_info)
+        self.show_message(is_added,"add")
+
+#تابع هندل نمایش هزینه ها
+    def handle_show_expenses(self):
+        expenses=self.manager.show_all_expenses()
+        if len(expenses) == 0:
+            print("No expense found.")
+        else:
+            self.show_expense_info(expenses)
+
+#هندل پاک کردن هزینه
+    def handle_delete_expense(self):
+        expense_id = get_positive_integer("expense id")
+        is_delete=self.delete_expense(expense_id)
+        self.show_message(is_delete,"delete")
+
+#تابع هندل ویرایش هزینه
+    def handle_edit_expense(self):
+        expense_id = get_positive_integer("expense id")
+        expense = self.manager.search_expense_by_id(expense_id)
+        if expense is not None:
+            expense_info = get_user_input()
+            is_edit = self.edit_expense(expense_id,expense_info)
+            self.show_message(is_edit,"edit")
+            return
+        else:
+            print("Expense not found.")
+
+#تابع هندل جستجو
+
+    def handle_search(self):
+        search_by = search_menu()
+        if search_by == "1":
+            title = get_none_empty_text("title")
+            same_title = self.manager.search_by_title(title)
+            self.show_expense_info(same_title)
+        elif search_by == "2":
+            category = get_none_empty_text("category")
+            same_category = self.manager.search_by_category(category)
+            self.show_expense_info(same_category)
+
+#هندل گزارش هزینه ها
+    def target_expenses(self,target_expenses):
+        if target_expenses is not None:
+            for expense in target_expenses:
+                print(expense)
+        else:
+            print("Expense not found.")
+#تابع نمایش مجموع مقدار هزینه ها
+    def show_total(self):
+        total =self.manager.total_expenses()
+        print(f"\nTotal expenses : {total}\n")
+
+#تابع گزارش های هزینه ها
+    def handle_report(self):
+        report_item = report_menu()
+        if report_item == "1":
+            min_expenses = self.manager.find_min_expense()
+            self.target_expenses(min_expenses)
+
+        if report_item == "2":
+            max_expenses = self.manager.find_max_expense()
+            self.target_expenses(max_expenses)
 
 #تابع اجرای برنامه
     def run(self):
         while True:
             choice = show_menu()
+
             if choice == "1":
-                expense_info = get_user_input()
-                is_added=self.add_expense(expense_info)
-                self.show_message(is_added,"add")
+                self.handle_add_expense()
 
             elif choice == "2":
-                expenses=self.manager.show_all_expenses()
-                if expenses == []:
-                    print("No expense found.")
-                else:
-                    self.show_expense_info(expenses)
+                self.handle_show_expenses()
 
             elif choice == "3":
-                expense_id = get_positive_integer("expense id")
-                is_delete=self.delete_expense(expense_id)
-                self.show_message(is_delete,"delete")
+                self.handle_delete_expense()
 
             elif choice == "4":
-                expense_id = get_positive_integer("expense id")
-                expense_info = get_user_input()
-                is_edit = self.edit_expense(expense_id,expense_info)
-                self.show_message(is_edit,"edit")
+                self.handle_edit_expense()
 
             elif choice == "5":
-                search_by = search_menu()
-                if search_by == "1":
-                    title = get_none_empty_text("title")
-                    same_title = self.manager.search_by_title(title)
-                    self.show_expense_info(same_title)
+                self.handle_search()
 
-                elif search_by == "2":
-                    category = get_none_empty_text("category")
-                    same_category = self.manager.search_by_category(category)
-                    self.show_expense_info(same_category)
-            elif choice == "6":
-                total =self.manager.total_expenses()
-                print(f"\nTotal expenses : {total}\n")
+
+            elif choice == "6": 
+                self.show_total()
 
             elif choice == "7":
-                report_item = report_menu()
-                if report_item == "1":
-                    min_expenses = self.manager.find_min_expense()
-                    if min_expenses is not None:
-                        for expense in min_expenses:
-                            print(expense)
-                    else:
-                        print("Expense not found.")
+                self.handle_report()
 
-                if report_item == "2":
-                    max_expenses = self.manager.find_max_expense()
-                    if max_expenses is not None:
-                        for expense in max_expenses:
-                            print(expense)
-                    else:
-                        print("Expense not found.")
 
             elif choice == "8":
                 print("Exit...\n\n")
@@ -139,13 +176,3 @@ class ExpenseApp:
 
 
 
-
-
-
-
-
-
-            # elif choice == "5":
-            #     category = get_none_empty_text("category")
-            #     same_category = self.manager.search_by_category(category)
-            #     self.show_expense_info(same_category)

@@ -67,7 +67,7 @@ class ExpenseApp:
 
 #تابع هندل نمایش هزینه ها
     def handle_show_expenses(self):
-        expenses=self.manager.show_all_expenses())
+        expenses=self.manager.show_all_expenses()
         self.show_expense_info(expenses)
 
 #هندل پاک کردن هزینه

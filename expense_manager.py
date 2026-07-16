@@ -80,23 +80,44 @@ class ExpenseManager:
 
 #تابع حاصل جمع تمام هزینه ها
     def total_expenses(self):
-        total = sum([expense.amount for expense in self.expenses])
+        total = sum(expense.amount for expense in self.expenses)
         return total
 #تابع برای پیدا کردن کمترین هزینه
-    def find_min_expense(self):
+    def find_min_expense(self,expenses):
         if len(self.expenses) == 0:
             return None
         else:
-            min_amount = min([expense.amount for expense in self.expenses])
-            min_amount_expenses =[expense for expense in self.expenses if expense.amount == min_amount]
+            min_amount = min(expense.amount for expense in expenses)
+            min_amount_expenses =[expense for expense in expenses if expense.amount == min_amount]
             return min_amount_expenses
     
 
 #تابع پیدا کردن بیشترین هزینه
-    def find_max_expense(self):
+    def find_max_expense(self,expenses):
         if len(self.expenses) == 0:
             return None
         else:
-            max_amount = max([expense.amount for expense in self.expenses])
-            max_amount_expenses =[expense for expense in self.expenses if expense.amount == max_amount]
+            max_amount = max(expense.amount for expense in expenses)
+            max_amount_expenses =[expense for expense in expenses if expense.amount == max_amount]
             return max_amount_expenses
+
+
+#تابع ایجاد ست دسته بندیها
+    def create_categories_set(self,expenses):
+        categories_set = set(expense.category for expense in expenses)
+        return categories_set
+    
+
+#تابع برای ایجاد دیکشنری برای هر دسته بندی
+    def create_categories_dict(self,categories,expenses):
+        categories_dict = {}
+        for category in categories:
+            category_same = []
+            for expense in expenses:
+                if category == expense.category:
+                    category_same.append(expense)
+            categories_dict[category]=category_same
+        return categories_dict
+    
+
+

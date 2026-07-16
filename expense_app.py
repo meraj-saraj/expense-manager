@@ -111,24 +111,62 @@ class ExpenseApp:
                 print(expense)
         else:
             print("Expense not found.")
+
 #تابع نمایش مجموع مقدار هزینه ها
     def show_total(self):
         total =self.manager.total_expenses()
         print(f"\nTotal expenses : {total}\n")
 
+#تابع نمایش هزینه های درخواستی کاربر
+    def show_min_expense(self,expenses,message):
+            request_expenses = self.manager.find_min_expense(expenses)
+            print(message)
+            self.display_expenses(request_expenses)
+
+#تابع نمایش هزینه های درخواستی کاربر
+    def show_max_expense(self,expenses,message):
+            request_expenses = self.manager.find_max_expense(expenses)
+            print(message)
+            self.display_expenses(request_expenses)
+
+#تابع گزارش کامل هر دسته بندی
+    def full_reporet_category(self,categoreies_dict):
+        for item in categoreies_dict:
+            category_total = sum(expense.amount for expense in categoreies_dict[item])
+            print(f"\n*****Category title: {item}*****\n")
+            for expense in categoreies_dict[item]:
+                print(expense)
+                print("___________________________")
+            print(f"\n*****{item} total : {category_total}*****\n")
+            print("***********************************")
+            self.show_min_expense(categoreies_dict[item],f"\n*****Min amount expense in {item}*****")
+            print("___________________________")
+            self.show_max_expense(categoreies_dict[item],f"\n*****Max amount expense in {item}*****")
+            print("***********************************")
+
+
 #تابع گزارش های هزینه ها
     def handle_report(self):
         report_item = report_menu()
         if report_item == "1":
-            min_expenses = self.manager.find_min_expense()
-            self.disply_expenses(min_expenses)
+            self.show_min_expense(self.manager.get_all_expenses(),"\n*****Min amount expense*****")
 
         elif report_item == "2":
-            max_expenses = self.manager.find_max_expense()
-            self.disply_expenses(max_expenses)
+            self.show_max_expense(self.manager.get_all_expenses(),"\n*****Max amount expense*****")
+
+        elif report_item == "3":
+            self.show_total()
+
+        elif report_item == "4":
+            expenses = self.manager.get_all_expenses()
+            categories_item = self.manager.create_categories_set(expenses)
+            categories_dict = self.manager.create_categories_dict(categories_item,expenses)
+            self.full_reporet_category(categories_dict)
         else:
             print("Invalid request.")
 
+
+        
 #تابع اجرای برنامه
     def run(self):
         while True:
@@ -149,17 +187,15 @@ class ExpenseApp:
             elif choice == "5":
                 self.handle_search()
 
-
-            elif choice == "6": 
-                self.show_total()
-
-            elif choice == "7":
+            elif choice == "6":
                 self.handle_report()
 
 
-            elif choice == "8":
+            elif choice == "7":
                 print("Exit...\n\n")
                 return
+            else:
+                print("\nInvalid request.\n")
 
             
         
